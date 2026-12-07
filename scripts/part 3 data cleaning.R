@@ -1,7 +1,7 @@
 # Preliminaries -----------------------------------------------------------
 
 library(groundhog)
-groundhog.library(c("tidyverse", "haven"), "2026-10-27") #had to change date for groundhog to work
+groundhog.library(c("tidyverse", "haven"), "2024-05-27") #had to change date for groundhog to work
 
 # "not in" operator
 `%nin%` = Negate(`%in%`)
@@ -9,7 +9,7 @@ groundhog.library(c("tidyverse", "haven"), "2026-10-27") #had to change date for
 
 # Import data -------------------------------------------------------------
 
-cces <-
+cces3 <-
   read_dta("data/cumulative_2006-2019.dta") %>%
   # Retain Stata labels
   as_factor() %>%
@@ -38,7 +38,7 @@ cces <-
 
 # Outcomes and treatment status -------------------------------------------
 
-cces <- cces %>%
+cces3 <- cces3 %>%
   mutate(
     # Demographics
     i_black = case_when(race == "Black" ~ 1, T ~ 0),
@@ -148,7 +148,7 @@ cces <- cces %>%
 
 #KAIT NEW EDITS!!!!! NEW VARIABLE!!!!!
 
-cces <- cces %>%
+cces3 <- cces3 %>%
   mutate(
     union = if_else(union=="Yes, Currently", 1, 0,missing=0)
   )
@@ -161,7 +161,7 @@ cces <- cces %>%
 
 # Sample Selection --------------------------------------------------------
 
-cces <- cces %>%
+cces3 <- cces3 %>%
   filter(
     race %in% c("Black", "White"),
     # Spotty validation in 2006 (see Grimmer et al., 2018)
@@ -173,4 +173,4 @@ cces <- cces %>%
 
 # Export data -------------------------------------------------------------
 
-saveRDS(cces, "replication-assignment/data/clean/part-3-cces.rds")
+saveRDS(cces3, "replication-assignment/data/clean/part-3-cces.rds")
