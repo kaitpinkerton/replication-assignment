@@ -18,7 +18,7 @@ amodel <- feols(
     race_state + race_year + state_year,
   cluster = ~ state,
   weights = ~ weight_cumulative,
-  data = cces
+  data = cces3
 )
 
 
@@ -28,7 +28,7 @@ kmodel <- feols(
     race_state + race_year + state_year,
   cluster = ~ state,
   weights = ~ weight_cumulative,
-  data = cces
+  data = cces3
 )
 
 fixest::etable(

@@ -174,3 +174,96 @@ cces3 <- cces3 %>%
 # Export data -------------------------------------------------------------
 
 saveRDS(cces3, "replication-assignment/data/clean/part-3-cces.rds")
+
+#DESCRIPTIVE STATS
+
+par(mfrow = c(1, 2))
+
+hist(cces3$vote,
+     breaks = c(-0.5, 0.5, 1.5),
+     main = "Distribution of Voter Turnout",
+     xlab = "Voted",
+     col = "steelblue",
+     xaxt = "n")
+axis(1, at = c(0, 1), labels = c("No", "Yes"))
+
+hist(cces3$registered,
+     breaks = c(-0.5, 0.5, 1.5),
+     main = "Distribution of Voter Registration",
+     xlab = "Registered",
+     col = "steelblue",
+     xaxt = "n")
+axis(1, at = c(0, 1), labels = c("No", "Yes"))
+
+par(mfrow = c(1, 1))
+
+
+par(mfrow = c(2, 2))
+
+hist(cces3$black_full_shelby_pres,
+     breaks = c(-0.5, 0.5, 1.5),
+     main = "Fully Covered: Presidential",
+     xlab = "Black x Full x Shelby x Presidential",
+     col = "steelblue")
+
+hist(cces3$black_full_shelby_mid,
+     breaks = c(-0.5, 0.5, 1.5),
+     main = "Fully Covered: Midterm",
+     xlab = "Black x Full x Shelby x Midterm",
+     col = "steelblue")
+
+hist(cces3$black_partial_shelby_pres,
+     breaks = c(-0.5, 0.5, 1.5),
+     main = "Partially Covered: Presidential",
+     xlab = "Black x Partial x Shelby x Presidential",
+     col = "steelblue")
+
+hist(cces3$black_partial_shelby_mid,
+     breaks = c(-0.5, 0.5, 1.5),
+     main = "Partially Covered: Midterm",
+     xlab = "Black x Partial x Shelby x Midterm",
+     col = "steelblue")
+
+par(mfrow = c(1, 1))
+
+
+install.packages("ggplot2")
+library(ggplot2)
+
+variables <- c(
+  "black_full_shelby_pres",
+  "black_full_shelby_mid",
+  "black_partial_shelby_pres",
+  "black_partial_shelby_mid",
+  "union",
+  "gender",
+  "age",
+  "age_sq"
+)
+
+for (var in variables) {
+  
+  p <- ggplot(cces3, aes(x = .data[[var]], y = vote)) +
+    geom_jitter(
+      width = if (var %in% c("age", "age_sq")) 0 else 0.1,
+      height = 0.1,
+      alpha = 0.05,
+      color = "steelblue"
+    ) +
+    labs(
+      title = paste(var, "and Voter Turnout"),
+      x = var,
+      y = "Voter Turnout"
+    ) +
+    theme_bw()
+  
+  print(p)
+  
+  ggsave(
+    filename = paste0(var, "_scatterplot.png"),
+    plot = p,
+    width = 7,
+    height = 5,
+    dpi = 300
+  )
+}
